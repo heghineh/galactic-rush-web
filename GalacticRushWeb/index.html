@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#050817" />
+  <title>Galactic Rush — Space Racing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="space" aria-label="3D space racing game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar"><a class="brand" href="#" aria-label="Galactic Rush home"><span class="brand-mark">GR</span><span>GALACTIC<span class="brand-light"> RUSH</span></span></a><div class="top-right"><span class="eyebrow">PILOT CREDITS</span><b id="credits">1,000</b><button id="sound-toggle" class="icon-btn" aria-label="Toggle sound">♫</button></div></header>
+    <section id="menu" class="screen menu-screen">
+      <div class="hero-copy"><div class="eyebrow cyan">INTERSTELLAR RACING LEAGUE · SEASON 09</div><h1>OWN THE<br><em>ORBIT.</em></h1><p>One circuit. Five rivals. The edge of everything.</p><button id="race-btn" class="primary-btn">ENTER THE RACE <span>↗</span></button><div class="key-hint">WASD / ARROWS TO PILOT <i>·</i> SHIFT TO BOOST</div></div>
+      <div class="garage glass"><div class="section-head"><div><div class="eyebrow">YOUR GARAGE</div><h2>Choose your ship</h2></div><div class="arrows"><button id="ship-prev" aria-label="Previous ship">←</button><button id="ship-next" aria-label="Next ship">→</button></div></div><div class="ship-info"><div><div id="ship-name" class="ship-name"></div><div id="ship-class" class="eyebrow"></div></div><div class="ship-price" id="ship-unlock"></div></div><div id="ship-stats" class="stats"></div><div class="custom-row"><div class="eyebrow">HULL COLOR</div><div id="swatches" class="swatches"></div></div><div class="custom-row"><div class="eyebrow">CIRCUIT</div><select id="track-select"><option value="0">NEBULA CIRCUIT</option><option value="1">ASTEROID REACH</option><option value="2">ORBITAL RUN</option><option value="3">THE VOID RIFT</option><option value="4">STATION ZERO</option></select></div><div class="custom-row"><div class="eyebrow">RACE MODE</div><div id="modes" class="mode-tabs"><button class="active" data-mode="race">QUICK RACE</button><button data-mode="trial">TIME TRIAL</button><button data-mode="flight">FREE FLIGHT</button></div></div><div class="upgrade-row"><span><b>ENGINE TUNE</b><small>+5% top speed per level</small></span><button id="upgrade-btn">TUNE · 500 CR</button></div></div>
+      <div class="bottom-note">NO GRAVITY. NO MERCY. <span>© 2094 GALACTIC RUSH LEAGUE</span></div>
+    </section>
+    <section id="hud" class="hud hidden"><div class="hud-left"><div class="hud-label">POSITION</div><div class="position"><strong id="position">01</strong><span>/ 06</span></div><div class="lap-label" id="lap-label">LAP 1 <span>/ 3</span></div></div><div class="hud-center"><div class="countdown hidden" id="countdown">3</div><div class="speed-readout"><strong id="speed">000</strong><span>KM/H</span></div><div class="speed-line"><span id="speed-fill"></span></div></div><div class="hud-right"><div class="timer-label">RACE TIME</div><div class="timer" id="timer">00:00.00</div><div class="boost-label">BOOST <span id="boost-percent">100%</span></div><div class="boost-track"><span id="boost-fill"></span></div><div class="checkpoint" id="checkpoint">GATE 01 / 12</div></div><button id="pause-btn" class="pause-btn">Ⅱ</button></section>
+    <section id="pause" class="overlay hidden"><div class="dialog glass"><div class="eyebrow cyan">RACE SUSPENDED</div><h2>Take a breath.</h2><button id="resume-btn" class="primary-btn">RESUME RACE</button><button id="menu-btn" class="quiet-btn">RETURN TO GARAGE</button></div></section>
+    <section id="results" class="overlay hidden"><div class="dialog glass results-dialog"><div class="eyebrow cyan">RACE COMPLETE</div><h2 id="result-title">FINISH LINE.</h2><p id="result-subtitle"></p><div class="result-time"><span>FINAL TIME</span><b id="result-time">00:00.00</b></div><button id="again-btn" class="primary-btn">RACE AGAIN <span>↗</span></button><button id="results-menu-btn" class="quiet-btn">BACK TO GARAGE</button></div></section>
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
